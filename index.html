@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhagu ke liye</title>
+<meta name="claude:search" content="A romantic Hinglish love letter page. It tells a couple's first-chat story as message bubbles and has a button that opens a New Year wish with floating hearts.">
+<link href="https://fonts.googleapis.com/css2?family=Tillana:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeef2;--ink:#3b1533;--soft:#fff;--me:#8d1f56;--meink:#fff;--gold:#a85f00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0f2b;--ink:#fbe9f1;--soft:#32193f;--me:#c43c78;--gold:#ffc566;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d0f2b;--ink:#fbe9f1;--soft:#32193f;--me:#c43c78;--gold:#ffc566;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Nunito,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:0 1.25rem 3rem}
+h1,h2{font-family:Tillana,cursive;line-height:1.3;text-align:center}
+header{min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1{font-size:clamp(3.5rem,18vw,6rem);margin:0;color:var(--gold)}
+h2{font-size:1.7rem;margin:4rem 0 1.5rem}
+.b{background:var(--soft);padding:.9rem 1.1rem;border-radius:1.4rem 1.4rem 1.4rem .3rem;margin:0 2.5rem 1rem 0}
+.b.r{background:var(--me);color:var(--meink);margin:0 0 1rem 2.5rem;border-radius:1.4rem 1.4rem .3rem 1.4rem}
+.date{text-align:center;font:800 2rem Tillana,cursive;color:var(--gold);margin:2.5rem 0 1.5rem}
+button{display:block;margin:3rem auto 0;font:700 1.1rem Nunito,sans-serif;background:var(--me);color:#fff;border:0;border-radius:3rem;padding:1rem 1.8rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#wish{text-align:center;margin-top:2rem}
+.h{position:fixed;bottom:-2rem;pointer-events:none;animation:up 4s ease-in forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.h{display:none}}
+footer{text-align:center;margin-top:4rem;font-family:Tillana,cursive;font-size:1.4rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Bhagu ❤️</h1>
+<p>Ek kahani jo ek message se shuru hui,<br>aur meri sabse pyari aadat ban gayi.</p>
+</header>
+
+<h2>Hamari kahani 💬</h2>
+<p class="date">17 September</p>
+<p class="b">Pehli baar tumhari sister ka message aaya, to laga ki wo tumhari jaan-pehchaan ki hai 🤔. Maine dekh kar chhod diya.</p>
+<p class="b">Ek din baad usne poocha, “Mujhe jaante ho?” 😳 Jab pata chala wo meri saali hai, to dil khush ho gaya.</p>
+<p class="b r">Koi aur na ho, is darr se maine bahut rudely reply kar diya 😅</p>
+<p class="b r">Agle din maine tumhe message kiya, tumhe samajh kar hi 💌</p>
+<p class="b">Kaam khatam karke jab tumhara reply dekha, to itni khushi hui ki bata nahi sakta 🥹</p>
+<p class="b r">Phir dheere-dheere baatein hui, aur tum meri aadat ban gayi 🫶</p>
+<p class="b r">Jab 3 din message nahi kiya, to mujhe bahut bura lag raha tha 💔</p>
+
+<button id="btn" type="button">Naye saal ka tohfa kholo 🎁</button>
+<div id="wish" hidden aria-live="polite">
+<h2>Happy New Year 2027, meri jaan 🎊</h2>
+<p>Is naye saal mein tumhari har khwahish poori ho ✨, chehre par hamesha muskaan rahe, aur tum khush aur swasth raho 🙏.</p>
+<p>Saal badalte rahein, par humara saath kabhi na badle 🤝💞</p>
+</div>
+
+<footer>I love you 😘<br>Tumhara Omprakash</footer>
+</main>
+<script>
+document.getElementById('btn').onclick=function(){
+  var w=document.getElementById('wish');w.hidden=false;
+  w.scrollIntoView({behavior:'smooth',block:'center'});
+  for(var i=0;i<30;i++){
+    var s=document.createElement('span');s.className='h';
+    s.textContent=['❤️','💖','🌹','✨'][i%4];
+    s.style.left=Math.random()*92+'%';
+    s.style.fontSize=1+Math.random()*1.5+'rem';
+    s.style.animationDelay=Math.random()*1.5+'s';
+    s.onanimationend=function(){this.remove()};
+    document.body.appendChild(s);
+  }
+};
+</script>
+</body>
+</html>
